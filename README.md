@@ -4,6 +4,10 @@
 
 <a href="https://github.com/shataksha45-shiiii/esa-adb-cross-mission"><img src="assets/now-playing.svg" width="100%" alt="Now playing: Cross-Mission Anomaly Detection"/></a>
 
+<br/>
+
+<img src="assets/lyrics.svg" width="100%" alt="Lyrics: Every new satellite wakes up with no labelled anomalies. So I train on one mission and listen to another. The model transfers. The settings don't. So I calibrate them without a single label."/>
+
 <br/><br/>
 
 <img src="assets/popular.svg" width="100%" alt="Popular"/>
