@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="64" viewBox="0 0 830 64" font-family="'Circular Std','Helvetica Neue',Helvetica,Arial,sans-serif">
+
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#4a3a00"/><stop offset="1" stop-color="#e8a400"/>
+</linearGradient></defs>
+<rect width="830" height="64" rx="8" fill="#121212"/>
+<text x="28" y="38" font-size="15" fill="#B3B3B3" text-anchor="middle">5</text>
+<rect x="56" y="10" width="44" height="44" rx="4" fill="url(#g)"/>
+<rect x="65" y="23" width="26" height="18" rx="2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 24 L78 34 L91 24" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="29" font-size="15" font-weight="600" fill="#fff">Cold-Mail</text>
+<text x="112" y="48" font-size="12" fill="#B3B3B3">LLM agent that drafts outreach; a human approves every send</text>
+<text x="500" y="37" font-size="12" fill="#B3B3B3">Node.js · PostgreSQL · Claude API</text>
+<text x="806" y="37" font-size="12" fill="#B3B3B3" text-anchor="end">JavaScript</text>
+
+</svg>

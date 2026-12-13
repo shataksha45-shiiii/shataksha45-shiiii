@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="84" viewBox="0 0 830 84" font-family="'Circular Std','Helvetica Neue',Helvetica,Arial,sans-serif">
+
+<rect width="830" height="84" rx="10" fill="#121212"/>
+<text x="20" y="40" font-size="24" font-weight="800" fill="#fff" letter-spacing="-0.5">Popular</text>
+<text x="28" y="72" font-size="12" fill="#B3B3B3" text-anchor="middle">#</text>
+<text x="112" y="72" font-size="12" fill="#B3B3B3">Title</text>
+<text x="500" y="72" font-size="12" fill="#B3B3B3">Stack</text>
+<text x="806" y="72" font-size="12" fill="#B3B3B3" text-anchor="end">Language</text>
+<rect x="16" y="82" width="798" height="1" fill="#2a2a2a"/>
+
+</svg>

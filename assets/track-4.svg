@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="64" viewBox="0 0 830 64" font-family="'Circular Std','Helvetica Neue',Helvetica,Arial,sans-serif">
+
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#5b1a1a"/><stop offset="1" stop-color="#e13300"/>
+</linearGradient></defs>
+<rect width="830" height="64" rx="8" fill="#121212"/>
+<text x="28" y="38" font-size="15" fill="#B3B3B3" text-anchor="middle">4</text>
+<rect x="56" y="10" width="44" height="44" rx="4" fill="url(#g)"/>
+<rect x="65" y="19" width="7" height="7" fill="#fff" opacity="1"/><rect x="65" y="28" width="7" height="7" fill="#fff" opacity="0.35"/><rect x="65" y="37" width="7" height="7" fill="#fff" opacity="0.35"/><rect x="74" y="19" width="7" height="7" fill="#fff" opacity="0.35"/><rect x="74" y="28" width="7" height="7" fill="#fff" opacity="0.35"/><rect x="74" y="37" width="7" height="7" fill="#fff" opacity="1"/><rect x="83" y="19" width="7" height="7" fill="#fff" opacity="0.35"/><rect x="83" y="28" width="7" height="7" fill="#fff" opacity="1"/><rect x="83" y="37" width="7" height="7" fill="#fff" opacity="0.35"/>
+<text x="112" y="29" font-size="15" font-weight="600" fill="#fff">LandGuard</text>
+<text x="112" y="48" font-size="12" fill="#B3B3B3">Spotting illegal construction from Sentinel-1/2 imagery</text>
+<text x="500" y="37" font-size="12" fill="#B3B3B3">Python · Sentinel-1/2</text>
+<text x="806" y="37" font-size="12" fill="#B3B3B3" text-anchor="end">JavaScript</text>
+
+</svg>

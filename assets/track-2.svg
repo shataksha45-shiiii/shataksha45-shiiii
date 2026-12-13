@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="64" viewBox="0 0 830 64" font-family="'Circular Std','Helvetica Neue',Helvetica,Arial,sans-serif">
+
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0a3d62"/><stop offset="1" stop-color="#3c9ad6"/>
+</linearGradient></defs>
+<rect width="830" height="64" rx="8" fill="#121212"/>
+<text x="28" y="38" font-size="15" fill="#B3B3B3" text-anchor="middle">2</text>
+<rect x="56" y="10" width="44" height="44" rx="4" fill="url(#g)"/>
+<path d="M62 30 q5 -5 8 0 t8 0 t8 0 t8 0 M62 38 q5 -5 8 0 t8 0 t8 0 t8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="29" font-size="15" font-weight="600" fill="#fff">Sentinel-Response</text>
+<text x="112" y="48" font-size="12" fill="#B3B3B3">Flood maps from Sentinel-1 radar, alerts to first responders</text>
+<text x="500" y="37" font-size="12" fill="#B3B3B3">PyTorch · Earth Engine</text>
+<text x="806" y="37" font-size="12" fill="#B3B3B3" text-anchor="end">Jupyter</text>
+
+</svg>

@@ -1,102 +1,29 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Shataksha%20Raj%20Sharma&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=ML%20for%20space%20%26%20remote%20sensing&descSize=18&descAlignY=58" alt="header" width="100%"/>
+<img src="assets/header.svg" width="100%" alt="Shataksha Raj Sharma · ML for space & remote sensing · ECE, IIIT Naya Raipur"/>
 
-<a href="https://github.com/shataksha45-shiiii/shataksha45-shiiii">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=5EEAD4&center=true&vCenter=true&width=620&lines=Spacecraft+telemetry+anomaly+detection;Anomaly+detection+that+transfers+across+missions;Satellite+imagery+%2B+deep+learning" alt="typing intro"/>
-</a>
+<a href="https://github.com/shataksha45-shiiii/esa-adb-cross-mission"><img src="assets/now-playing.svg" width="100%" alt="Now playing: Cross-Mission Anomaly Detection"/></a>
 
-<br/>
+<br/><br/>
 
-![IIIT Naya Raipur](https://img.shields.io/badge/IIIT%20Naya%20Raipur-ECE%20%C2%B7%20Robotics%20%26%20UAV%20minor-0f766e?style=for-the-badge)
+<img src="assets/popular.svg" width="100%" alt="Popular"/>
+<a href="https://github.com/shataksha45-shiiii/esa-adb-cross-mission"><img src="assets/track-1.svg" width="100%" alt="1. esa-adb-cross-mission: can a detector trained on one satellite work on another?"/></a>
+<a href="https://github.com/shataksha45-shiiii/Sentinel-Response"><img src="assets/track-2.svg" width="100%" alt="2. Sentinel-Response: flood maps from Sentinel-1 radar"/></a>
+<a href="https://github.com/shataksha45-shiiii/flightproof"><img src="assets/track-3.svg" width="100%" alt="3. FlightProof: tamper-evident drone flight logs"/></a>
+<a href="https://github.com/shataksha45-shiiii/LandGuard-Hackathon"><img src="assets/track-4.svg" width="100%" alt="4. LandGuard: illegal construction detection from Sentinel-1/2"/></a>
+<a href="https://github.com/shataksha45-shiiii/Cold-Mail"><img src="assets/track-5.svg" width="100%" alt="5. Cold-Mail: LLM outreach agent with human approval"/></a>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-shataksha-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shataksha/)
-[![Email](https://img.shields.io/badge/Email-shataksha45%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:shataksha45@gmail.com)
+<br/><br/>
 
-</div>
+<img src="assets/browse.svg" width="100%" alt="Browse all: Deep Learning, Remote Sensing, Time Series, Languages, Web3, Backend, Toolbox, Now Learning"/>
 
----
+<br/><br/>
 
-### 🛰️ About me
+<img src="assets/wrapped.svg" width="100%" alt="2026 Wrapped: top genre Python, top track esa-adb-cross-mission, 71 contributions, 11 public repos"/>
 
-Second-year Electronics & Communication undergrad at IIIT Naya Raipur, doing **machine learning research for space and remote sensing**. I'm interested in one question above all: *how do you build anomaly detectors for a new satellite that has no labelled anomalies yet?*
+<br/><br/>
 
-```text
-research    →  label-free cross-mission anomaly detection on ESA's benchmark (ESA-ADB)
-               "the model transfers, the settings don't"  ·  paper in preparation
-learning    →  ROS 2, onboard / edge deployment
-```
-
----
-
-### 🚀 Featured work
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### 🛰️ [esa-adb-cross-mission](https://github.com/shataksha45-shiiii/esa-adb-cross-mission)
-Can a detector built on one satellite work on a new one with no labels? On real ESA telemetry from two missions, the autoencoder transfers but the alarm settings don't. I propose label-free calibration by synthetic injection, evaluated with the official metric, causal detection and pre-registered designs. *Paper in preparation.*
-
-`PyTorch` `Extreme value theory` `Time series`
-
-</td>
-<td width="50%" valign="top">
-
-#### 🌊 [Sentinel-Response](https://github.com/shataksha45-shiiii/Sentinel-Response)
-Flood mapping from Sentinel-1 radar (sees through clouds) with a U-Net, plus Telegram alerts to first responders.
-
-`PyTorch` `Google Earth Engine`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 🚁 [FlightProof](https://github.com/shataksha45-shiiii/flightproof)
-Tamper-evident drone flight logs: hashed, signed and anchored on a public testnet. Anyone can verify a log in the browser.
-
-`Solidity` `Foundry` `JavaScript`
-
-</td>
-<td width="50%" valign="top">
-
-#### ✉️ [Cold-Mail](https://github.com/shataksha45-shiiii/Cold-Mail)
-An LLM agent that researches a contact and drafts a personal email from your resume, with human approval before sending.
-
-`Node.js` `PostgreSQL` `Claude API`
-
-</td>
-</tr>
-</table>
-
----
-
-### 🧰 Tech stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,pytorch,numpy,pandas,js,c,solidity,nodejs,postgres,git,linux,ros&theme=dark" alt="tech stack"/>
-
-<br/>
-
-Google Earth Engine · Sentinel-1/2 · Foundry
-
-</div>
-
----
-
-### 📊 GitHub stats
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=shataksha45-shiiii&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="stats"/>
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=shataksha45-shiiii&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" alt="top languages"/>
-
-</div>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,100:0f2027&height=100&section=footer" alt="footer" width="100%"/>
+<a href="https://www.linkedin.com/in/shataksha/"><img src="https://img.shields.io/badge/Follow%20on%20LinkedIn-1ED760?style=for-the-badge&logo=linkedin&logoColor=black&labelColor=1ED760&color=1ED760" alt="LinkedIn"/></a>
+<a href="mailto:shataksha45@gmail.com"><img src="https://img.shields.io/badge/Say%20hi-121212?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 
 </div>
