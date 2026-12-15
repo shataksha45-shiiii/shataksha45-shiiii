@@ -21,17 +21,23 @@ EASE = "0.45 0 0.55 1"
 EASE_OUT = "0.2 0.8 0.2 1"
 W = 830
 
-THEME = """<style>
-.t{fill:#F5F5F7}.s{fill:#98989D}.card{fill:#1C1C1E}.sep{fill:#3A3A3C}.sepl{stroke:#3A3A3C}
-@media (prefers-color-scheme: light){.t{fill:#1D1D1F}.s{fill:#6E6E73}.card{fill:#F2F2F7}.sep{fill:#D2D2D7}.sepl{stroke:#D2D2D7}}
-</style>"""
+DARK = ".t{fill:#F5F5F7}.s{fill:#98989D}.card{fill:#1C1C1E}.sep{fill:#3A3A3C}.sepl{stroke:#3A3A3C}"
+LIGHT = ".t{fill:#1D1D1F}.s{fill:#6E6E73}.card{fill:#F2F2F7}.sep{fill:#D2D2D7}.sepl{stroke:#D2D2D7}"
 
 
 def save(name, body, w, h):
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-           f'font-family="{FONT}">\n{THEME}\n{body}\n</svg>\n')
-    with open(os.path.join(OUT, name), "w") as f:
-        f.write(svg)
+    """Write the SVG. Anything with theme-coloured text is written twice, as
+    name-dark.svg and name-light.svg, and the README picks one with GitHub's
+    #gh-dark-mode-only / #gh-light-mode-only (follows the viewer's GitHub theme)."""
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'font-family="{FONT}">\n')
+    variants = [("", DARK)]
+    if 'class="' in body:
+        stem = name[:-4]
+        variants = [(f"{stem}-dark.svg", DARK), (f"{stem}-light.svg", LIGHT)]
+    for fname, css in variants:
+        with open(os.path.join(OUT, fname or name), "w") as f:
+            f.write(head + f"<style>{css}</style>\n{body}\n</svg>\n")
 
 
 # ------------------------------------------------------------------ helpers
@@ -160,101 +166,177 @@ def art_landguard(p):
             + label(p, "LANDGUARD"))
 
 
-def art_hotel(p):
-    rnd = random.Random(4)
-    wins = ""
-    for r in range(4):
-        for c in range(3):
-            x, y = 34 + c * 11, 32 + r * 13
-            d = rnd.uniform(5, 11)
-            b = rnd.uniform(0, 6)
-            wins += (f'<rect x="{x}" y="{y}" width="7" height="8" rx="1" fill="#ffd27a">'
-                     f'<animate attributeName="opacity" values="1;1;0.12;0.12;1" keyTimes="0;0.45;0.5;0.9;1" dur="{d:.1f}s" begin="{b:.1f}s" repeatCount="indefinite"/></rect>')
-    stars = "".join(f'<circle cx="{rnd.uniform(4,96):.1f}" cy="{rnd.uniform(4,26):.1f}" r="0.5" fill="#fff" opacity="{rnd.uniform(.3,.9):.2f}"/>' for _ in range(14))
-    return (f'<defs>{lg(p+"bg", "#06131f", "#1d5a52", 0, 1)}</defs>'
-            f'<rect width="100" height="100" fill="url(#{p}bg)"/>{stars}'
-            f'<circle cx="80" cy="16" r="6" fill="#fff3d6"/><circle cx="83" cy="14" r="6" fill="#0a1a26"/>'
-            f'<rect x="29" y="24" width="42" height="76" rx="2" fill="#081210"/>'
-            f'<rect x="29" y="24" width="42" height="3" fill="#13302b"/>{wins}'
-            f'<rect x="0" y="94" width="100" height="6" fill="#050b0a"/>'
-            + label(p, "HOTEL MANAGER"))
+def art_crossmission_wide(p):
+    """Two missions, a transfer pulse between them, and a telemetry trace with an anomaly."""
+    rnd = random.Random(21)
+    stars = "".join(
+        f'<circle cx="{rnd.uniform(2,138):.1f}" cy="{rnd.uniform(2,62):.1f}" r="{rnd.choice([0.3,0.4,0.55])}" fill="#fff">'
+        f'<animate attributeName="opacity" values="0.15;0.9;0.15" dur="{rnd.uniform(3,7):.1f}s" begin="{rnd.uniform(0,4):.1f}s" '
+        f'calcMode="spline" keySplines="{EASE};{EASE}" repeatCount="indefinite"/></circle>' for _ in range(40))
+    xs = list(range(8, 133, 3))
+    ys = []
+    for x in xs:
+        y = 82 + 1.6 * math.sin(x * 0.45) + 1.0 * math.sin(x * 1.3)
+        if 88 <= x <= 94:
+            y = 82 - 14 * (1 - abs(x - 91) / 3.5)
+        ys.append(y)
+    pts = " ".join(f"{x},{y:.1f}" for x, y in zip(xs, ys))
+    L = sum(math.hypot(xs[k+1]-xs[k], ys[k+1]-ys[k]) for k in range(len(xs)-1))
+    sx, sy = 91, min(ys)
+    orbit = lambda cx, cy, rx, ry: f"M {cx-rx} {cy} A {rx} {ry} 0 1 1 {cx+rx} {cy} A {rx} {ry} 0 1 1 {cx-rx} {cy}"
+    sat = lambda c: (f'<circle r="2.4" fill="{c}" opacity="0.35" filter="url(#{p}gl)"/><circle r="1.25" fill="{c}"/>')
+    arc = "M 49 33 Q 70 10 91 32"
+    return f'''<defs>
+  <linearGradient id="{p}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020814"/><stop offset="1" stop-color="#06343a"/></linearGradient>
+  <radialGradient id="{p}haze" cx="0.75" cy="0.2" r="0.6"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+  <radialGradient id="{p}pa" cx="0.32" cy="0.28" r="0.85"><stop offset="0" stop-color="#a5e4ff"/><stop offset="0.55" stop-color="#2a7fd4"/><stop offset="1" stop-color="#0a2a5c"/></radialGradient>
+  <radialGradient id="{p}pb" cx="0.32" cy="0.28" r="0.85"><stop offset="0" stop-color="#ffe2b8"/><stop offset="0.55" stop-color="#f08a4b"/><stop offset="1" stop-color="#6b2410"/></radialGradient>
+  <filter id="{p}gl" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  <linearGradient id="{p}fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff2d0" stop-opacity="0.16"/><stop offset="1" stop-color="#5ff2d0" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="140" height="100" fill="url(#{p}bg)"/><rect width="140" height="100" fill="url(#{p}haze)"/>
+{stars}
+<g transform="rotate(-18 36 42)"><ellipse cx="36" cy="42" rx="21" ry="6.5" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.35"/>
+  <g>{sat("#5ff2d0")}<animateMotion dur="9s" repeatCount="indefinite" path="{orbit(36, 42, 21, 6.5)}"/></g></g>
+<circle cx="36" cy="42" r="9.5" fill="url(#{p}pa)"/>
+<g transform="rotate(16 104 40)"><ellipse cx="104" cy="40" rx="17" ry="5.5" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.35"/>
+  <g>{sat("#ffd166")}<animateMotion dur="12s" repeatCount="indefinite" path="{orbit(104, 40, 17, 5.5)}"/></g></g>
+<circle cx="104" cy="40" r="7.5" fill="url(#{p}pb)"/>
+<path d="{arc}" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="0.45" stroke-dasharray="0.8 2"/>
+<g opacity="0">
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="3.4s" repeatCount="indefinite"/>
+  <animateMotion dur="3.4s" repeatCount="indefinite" path="{arc}" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="{EASE}"/>
+  <circle r="2.6" fill="#fff" opacity="0.45" filter="url(#{p}gl)"/><circle r="1.1" fill="#fff"/>
+</g>
+<text x="36" y="60" font-size="3.4" font-weight="700" letter-spacing="0.6" fill="#fff" opacity="0.55" text-anchor="middle">MISSION 1</text>
+<text x="104" y="56" font-size="3.4" font-weight="700" letter-spacing="0.6" fill="#fff" opacity="0.55" text-anchor="middle">MISSION 2</text>
+<g stroke="#fff" stroke-opacity="0.07" stroke-width="0.3">{"".join(f'<line x1="6" y1="{y}" x2="134" y2="{y}"/>' for y in (70, 76, 82, 88, 94))}</g>
+<polygon points="8,96 {pts} 131,96" fill="url(#{p}fl)"/>
+<polyline points="{pts}" fill="none" stroke="#e9fffb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"
+  stroke-dasharray="{L:.1f}" stroke-dashoffset="0">
+  <animate attributeName="stroke-dashoffset" values="{L:.1f};0;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="8s" repeatCount="indefinite"/>
+  <animate attributeName="stroke-opacity" values="0.9;0.9;0" keyTimes="0;0.9;1" dur="8s" repeatCount="indefinite"/>
+</polyline>
+<circle cx="{sx}" cy="{sy:.1f}" r="1.5" fill="none" stroke="#ff5a5f" stroke-width="0.5" opacity="0">
+  <animate attributeName="r" values="1.5;1.5;9;9" keyTimes="0;0.37;0.6;1" dur="8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.37;0.38;0.6;1" dur="8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="{sx}" cy="{sy:.1f}" r="1.4" fill="#ff5a5f" opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.37;0.4;0.9;1" dur="8s" repeatCount="indefinite"/>
+</circle>'''
 
 
-def art_mess(p):
-    steam = "".join(
-        f'<path d="M{x} 30 q-3 -5 0 -10 t0 -10" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0">'
-        f'<animate attributeName="opacity" values="0;0.7;0" dur="3.6s" begin="{b}s" repeatCount="indefinite"/>'
-        f'<animateTransform attributeName="transform" type="translate" values="0 6;0 -6" dur="3.6s" begin="{b}s" repeatCount="indefinite"/></path>'
-        for x, b in ((42, 0), (50, 1.2), (58, 2.4)))
-    return (f'<defs>{lg(p+"bg", "#f06a3f", "#f4b14a")}</defs>'
-            f'<rect width="100" height="100" fill="url(#{p}bg)"/>'
-            f'<circle cx="50" cy="56" r="27" fill="#fff7ea"/><circle cx="50" cy="56" r="19" fill="none" stroke="#f0c9a0" stroke-width="1"/>'
-            f'<circle cx="44" cy="52" r="5" fill="#f06a3f" opacity="0.8"/><circle cx="55" cy="58" r="6" fill="#7bbf6a" opacity="0.85"/><circle cx="47" cy="62" r="3.5" fill="#f4b14a"/>'
-            f'<path d="M14 40 v34 M11 40 v8 a3 3 0 0 0 6 0 v-8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-            f'<path d="M86 40 c-4 4 -4 14 0 16 v18" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-            f'{steam}' + label(p, "MESS-MATE"))
-
-
-def art_attendance(p):
-    cells = ""
-    n = 0
-    for r in range(4):
-        for c in range(5):
-            x, y = 22 + c * 14, 40 + r * 12
-            b = n * 0.35
-            cells += (f'<circle cx="{x}" cy="{y}" r="4" fill="#fff" opacity="0.18"/>'
-                      f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{b/9:.3f};{(b+0.2)/9:.3f};0.93;1" dur="9s" repeatCount="indefinite"/>'
-                      f'<circle cx="{x}" cy="{y}" r="4" fill="#fff"/>'
-                      f'<path d="M{x-2} {y} l1.4 1.5 l2.8 -3" stroke="#1a8f8a" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>')
-            n += 1
-    return (f'<defs>{lg(p+"bg", "#0d2f5c", "#19a59a")}</defs>'
-            f'<rect width="100" height="100" fill="url(#{p}bg)"/>'
-            f'<rect x="12" y="20" width="76" height="72" rx="5" fill="#fff" opacity="0.08"/>'
-            f'<rect x="12" y="20" width="76" height="10" rx="5" fill="#fff" opacity="0.22"/>'
-            f'<line x1="30" y1="16" x2="30" y2="24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
-            f'<line x1="70" y1="16" x2="70" y2="24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
-            f'{cells}' + label(p, "ATTENDANCE"))
+def art_coldmail_wide(p):
+    """Envelope to paper plane to a human 'approved' tick."""
+    path = "M 38 60 C 60 18, 84 80, 113 35"
+    spark = lambda x, y, r, b: (f'<path d="M{x} {y-r} L{x+r*0.28:.2f} {y-r*0.28:.2f} L{x+r} {y} L{x+r*0.28:.2f} {y+r*0.28:.2f} L{x} {y+r} '
+                                f'L{x-r*0.28:.2f} {y+r*0.28:.2f} L{x-r} {y} L{x-r*0.28:.2f} {y-r*0.28:.2f} Z" fill="#fff">'
+                                f'<animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" begin="{b}s" calcMode="spline" keySplines="{EASE};{EASE}" repeatCount="indefinite"/></path>')
+    return f'''<defs>
+  <linearGradient id="{p}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="0.5" stop-color="#ff5e62"/><stop offset="1" stop-color="#b3176f"/></linearGradient>
+  <filter id="{p}b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="{p}b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <filter id="{p}ds" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#7a0f3d" flood-opacity="0.35"/></filter>
+</defs>
+<rect width="140" height="100" fill="url(#{p}bg)"/>
+<circle cx="112" cy="22" r="22" fill="#ffe2b4" opacity="0.6" filter="url(#{p}b5)"/>
+<g filter="url(#{p}b2)" fill="#fff" opacity="0.32">
+  <g>{drift(8, 0, 30)}<ellipse cx="30" cy="22" rx="16" ry="4"/><ellipse cx="40" cy="19" rx="9" ry="4"/></g>
+  <g>{drift(-10, 0, 36, 3)}<ellipse cx="88" cy="84" rx="20" ry="4.5"/><ellipse cx="100" cy="81" rx="10" ry="4"/></g>
+</g>
+<path d="{path}" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.5" stroke-dasharray="1 2.2" stroke-linecap="round"/>
+<g filter="url(#{p}ds)">
+  <rect x="14" y="54" width="24" height="17" rx="2" fill="#fff"/>
+  <path d="M14.8 55.2 L26 63.5 L37.2 55.2" fill="none" stroke="#ff7a6b" stroke-width="0.9" stroke-linejoin="round"/>
+</g>
+<g opacity="0" filter="url(#{p}ds)">
+  <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.6;0.68;1" dur="6.5s" repeatCount="indefinite"/>
+  <animateMotion dur="6.5s" repeatCount="indefinite" path="{path}" rotate="auto" calcMode="spline" keyPoints="0;1;1" keyTimes="0;0.66;1" keySplines="{EASE};0 0 1 1"/>
+  <path d="M6 0 L-6 -4.4 L-2.6 0 L-6 4.4 Z" fill="#fff"/><path d="M6 0 L-2.6 0 L-6 4.4 Z" fill="#ffd9e2"/>
+</g>
+<g transform="translate(116 33)">
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.64;0.7;0.94;1" dur="6.5s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="scale" values="0.5;0.5;1.12;1;1" keyTimes="0;0.64;0.72;0.78;1" dur="6.5s" repeatCount="indefinite"/>
+    <circle r="6.2" fill="#fff" filter="url(#{p}ds)"/>
+    <path d="M-2.8 0.2 L-0.8 2.3 L3 -2" fill="none" stroke="#21b573" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text y="11.5" font-size="3.2" font-weight="700" letter-spacing="0.5" fill="#fff" text-anchor="middle">APPROVED</text>
+  </g>
+</g>
+{spark(64, 22, 2.2, 0)}{spark(92, 60, 1.6, 0.9)}{spark(50, 80, 1.3, 1.7)}{spark(124, 70, 1.8, 0.4)}'''
 
 
 ALBUMS = [
-    # file, title, subtitle, link, art
-    ("flightproof", "FlightProof", "Solidity · 2026", "flightproof", art_flightproof),
-    ("sentinel", "Sentinel-Response", "PyTorch · 2026", "Sentinel-Response", art_sentinel),
-    ("coldmail", "Cold-Mail", "Node.js · 2026", "Cold-Mail", art_coldmail),
+    # file key, title, subtitle, repo, square art
     ("crossmission", "Cross-Mission", "Python · 2026", "esa-adb-cross-mission", art_crossmission),
-    ("landguard", "LandGuard", "Hackathon · 2026", "LandGuard-Hackathon", art_landguard),
-    ("hotel", "Hotel Manager", "Firebase · 2026", "hotel-manager", art_hotel),
-    ("messmate", "Mess-Mate", "Full-stack · 2025", "mess-mate", art_mess),
-    ("attendance", "Attendance", "Firebase · 2026", "attendance-tracker", art_attendance),
+    ("coldmail", "Cold-Mail", "Node.js · 2026", "Cold-Mail", art_coldmail),
+    ("sentinel", "Sentinel-Response", "PyTorch · Earth Engine", "Sentinel-Response", art_sentinel),
+    ("flightproof", "FlightProof", "Solidity · Foundry", "flightproof", art_flightproof),
+    ("landguard", "LandGuard", "Sentinel-1/2 · Hackathon", "LandGuard-Hackathon", art_landguard),
 ]
 
+FEATURED = [
+    ("crossmission", "PINNED  ·  RESEARCH", "Cross-Mission Anomaly Detection",
+     "Label-free anomaly detection across spacecraft missions", art_crossmission_wide),
+    ("coldmail", "PINNED  ·  AI AGENT", "Cold-Mail",
+     "An LLM outreach agent that keeps a human in the loop", art_coldmail_wide),
+]
 
-def art_block(fn, p, x, y, s, rx):
-    """Place a 100x100 artwork at (x,y) with size s, rounded and grained."""
-    k = s / 100
-    return (f'<defs><clipPath id="{p}clip"><rect width="100" height="100" rx="{rx / k:.2f}"/></clipPath>{grain(p+"gr", 0.10)}</defs>'
+def art_block(fn, p, x, y, s, rx, bw=100, bh=100, sheen=True, sheen_begin=0):
+    """Place a bw x bh artwork at (x,y), scaled to width s, rounded, grained, with an occasional light sweep."""
+    k = s / bw
+    sw = ""
+    if sheen:
+        sw = (f'<defs><linearGradient id="{p}sh" x1="0" y1="0" x2="1" y2="0">'
+              f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/>'
+              f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+              f'<g transform="rotate(18 {bw/2} {bh/2})"><rect x="{-bw*0.6:.0f}" y="{-bh}" width="{bw*0.32:.0f}" height="{bh*3}" fill="url(#{p}sh)">'
+              f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;{bw*1.9:.0f} 0" keyTimes="0;0.7;1" '
+              f'calcMode="spline" keySplines="0 0 1 1;0.45 0 0.3 1" dur="10s" begin="{sheen_begin}s" repeatCount="indefinite"/></rect></g>')
+    return (f'<defs><clipPath id="{p}clip"><rect width="{bw}" height="{bh}" rx="{rx / k:.2f}"/></clipPath>{grain(p+"gr", 0.09)}</defs>'
             f'<g transform="translate({x} {y}) scale({k:.4f})"><g clip-path="url(#{p}clip)">{fn(p)}'
-            f'<rect width="100" height="100" filter="url(#{p}gr)"/></g></g>')
+            f'<rect width="{bw}" height="{bh}" filter="url(#{p}gr)"/>{sw}</g></g>')
 
 
 def album(i, key, title, sub, _link, fn):
-    w, h = 200, 246
-    s, x, y = 184, 8, 6
+    w, s, x, y = 268, 252, 8, 6
+    h = y + s + 54
     body = (f'<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%">'
-            f'<feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/></filter></defs>'
-            f'<g>{fade_in(0.08 * i, rise=8, dur=0.8)}'
-            f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="10" fill="#000" filter="url(#sh)"/>'
-            + art_block(fn, "a", x, y, s, 10)
-            + f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="10" fill="none" stroke="#fff" stroke-opacity="0.06"/>'
-            f'<text x="{x+2}" y="{y+s+22}" font-size="14" font-weight="600" class="t">{esc(title)}</text>'
-            f'<text x="{x+2}" y="{y+s+40}" font-size="12.5" class="s">{esc(sub)}</text></g>')
+            f'<feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.32"/></filter></defs>'
+            f'<g>{fade_in(0.1 * i, rise=10, dur=0.9)}'
+            f'<rect x="{x+6}" y="{y+8}" width="{s-12}" height="{s-12}" rx="12" fill="#000" filter="url(#sh)"/>'
+            + art_block(fn, "a", x, y, s, 12, sheen_begin=1.5 * i)
+            + f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="12" fill="none" stroke="#fff" stroke-opacity="0.07"/>'
+            f'<text x="{x+2}" y="{y+s+26}" font-size="15.5" font-weight="600" class="t">{esc(title)}</text>'
+            f'<text x="{x+2}" y="{y+s+46}" font-size="13" class="s">{esc(sub)}</text></g>')
     save(f"album-{key}.svg", body, w, h)
+
+
+def featured(i, key, kicker, title, desc, fn):
+    w, ax, ay, aw = 410, 6, 82, 398
+    ah = aw * 100 / 140
+    h = int(ay + ah + 16)
+    body = (f'<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%">'
+            f'<feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.34"/></filter></defs>'
+            f'<g>{fade_in(0.15 * i, rise=10, dur=1.0)}'
+            f'<text x="8" y="17" font-size="11" font-weight="700" letter-spacing="1.3" fill="{ACCENT}">{esc(kicker)}</text>'
+            f'<text x="7" y="45" font-size="22" font-weight="700" letter-spacing="-0.4" class="t">{esc(title)}</text>'
+            f'<text x="8" y="67" font-size="13.5" class="s">{esc(desc)}</text>'
+            f'<rect x="{ax+10}" y="{ay+12}" width="{aw-20}" height="{ah-16:.0f}" rx="16" fill="#000" filter="url(#sh)"/>'
+            + art_block(fn, "f", ax, ay, aw, 16, bw=140, bh=100, sheen_begin=2 * i)
+            + f'<rect x="{ax}" y="{ay}" width="{aw}" height="{ah:.1f}" rx="16" fill="none" stroke="#fff" stroke-opacity="0.07"/></g>')
+    save(f"featured-{key}.svg", body, w, h)
 
 
 # ------------------------------------------------------------------ hero
 def hero():
     h = 420
     gx, gy, R = 615, 175, 128
+    rnd = random.Random(8)
+    stars = "".join(
+        f'<circle cx="{rnd.uniform(10, 820):.0f}" cy="{rnd.uniform(10, 250):.0f}" r="{rnd.choice([0.6, 0.8, 1.0])}" fill="#fff">'
+        f'<animate attributeName="opacity" values="0.1;0.75;0.1" dur="{rnd.uniform(3, 8):.1f}s" begin="{rnd.uniform(0, 5):.1f}s" '
+        f'calcMode="spline" keySplines="{EASE};{EASE}" repeatCount="indefinite"/></circle>' for _ in range(45))
     lats = ""
     for lat in (-60, -30, 0, 30, 60):
         a = math.radians(lat)
@@ -277,9 +359,15 @@ def hero():
   <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0.35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.62"/>
   </linearGradient>
-  <radialGradient id="globe" cx="0.35" cy="0.3" r="0.8">
-    <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+  <radialGradient id="globe" cx="0.32" cy="0.26" r="0.85">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.24"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.01"/>
   </radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+  </linearGradient>
+  <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.75"/>
+  </linearGradient>
   <clipPath id="frame"><rect width="{W}" height="{h}" rx="18"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
@@ -290,12 +378,14 @@ def hero():
     <circle cx="560" cy="430" r="230" fill="#ff9f43" opacity="0.45">{drift(40, -40, 30, 4)}</circle>
     <circle cx="80" cy="420" r="180" fill="#00b3a4" opacity="0.45">{drift(30, -20, 26, 1)}</circle>
   </g>
+  {stars}
   <circle cx="{gx}" cy="{gy}" r="{R}" fill="url(#globe)"/>
   {lats}{lons}
-  <circle cx="{gx}" cy="{gy}" r="{R}" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="{gx}" cy="{gy}" r="{R}" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
   <path d="{orbit}" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="1 5"/>
-  <g><animateMotion dur="16s" repeatCount="indefinite" path="{orbit}"/>
-    <circle r="7" fill="#fff" opacity="0.5" filter="url(#glow)"/><circle r="2.8" fill="#fff"/>
+  <g><animateMotion dur="18s" repeatCount="indefinite" path="{orbit}" rotate="auto"/>
+    <rect x="-60" y="-0.9" width="60" height="1.8" rx="0.9" fill="url(#trail)"/>
+    <circle r="7" fill="#fff" opacity="0.55" filter="url(#glow)"/><circle r="2.6" fill="#fff"/>
   </g>
   <rect width="{W}" height="{h}" fill="url(#shade)"/>
   <rect width="{W}" height="{h}" filter="url(#hg)"/>
@@ -305,7 +395,7 @@ def hero():
   <text x="38" y="338" font-size="54" font-weight="800" letter-spacing="-1.6" fill="#fff">Shataksha Raj Sharma</text>
 </g>
 <g>{fade_in(0.45, rise=10, dur=1.0)}
-  <text x="40" y="372" font-size="15.5" fill="#fff" opacity="0.82">Machine learning  ·  Remote sensing  ·  Drones  ·  ECE, IIIT Naya Raipur</text>
+  <text x="40" y="372" font-size="15.5" fill="#fff" opacity="0.82">Machine learning for space &amp; Earth observation  ·  ECE, IIIT Naya Raipur</text>
 </g>
 <g>{fade_in(0.7, rise=0, dur=0.9)}
   <circle cx="774" cy="352" r="27" fill="{ACCENT}"/>
@@ -320,9 +410,9 @@ def hero():
 # ------------------------------------------------------------------ about
 BIO = [
     "I build things that look down at Earth and up at orbit:",
-    "models that read satellite radar and spacecraft telemetry,",
-    "tamper-evident logs for drones, a few AI agents, and web",
-    "apps for the small, everyday problems around me.",
+    "anomaly detection for spacecraft telemetry, flood maps",
+    "from satellite radar, tamper-evident logs for drones, and",
+    "AI agents that keep a human in the loop.",
 ]
 FACTS = [("GENRE", "ML · Remote sensing · UAVs"), ("HOMETOWN", "Raipur, India"), ("STUDYING", "ECE, IIIT Naya Raipur")]
 
@@ -352,14 +442,10 @@ def heading(name, title, see_all=False):
 
 # ------------------------------------------------------------------ genres
 GENRES = [
-    ("Machine Learning", "PyTorch · NumPy · pandas", "#5e5ce6", "#bf5af2", "nn"),
+    ("Machine Learning", "Python · PyTorch · NumPy", "#5e5ce6", "#bf5af2", "nn"),
     ("Remote Sensing", "Earth Engine · Sentinel-1/2", "#0a84ff", "#64d2ff", "orbit"),
-    ("Time Series", "EVT · anomaly detection", "#30d158", "#0bbfa4", "wave"),
-    ("Languages", "Python · C · JavaScript", "#ff9f0a", "#ff6b3d", "code"),
-    ("Web3", "Solidity · Foundry", "#ff375f", "#bf5af2", "chain"),
-    ("Backend", "Node.js · PostgreSQL · Firebase", "#0bbfa4", "#0a84ff", "db"),
-    ("Toolbox", "Git · Linux · Jupyter", "#636366", "#3a3a3c", "term"),
-    ("Now Learning", "ROS 2 · edge deployment", "#ff6b3d", "#ff375f", "dots"),
+    ("AI Agents", "Claude API · Node.js · Postgres", "#ff6b3d", "#ff375f", "wave"),
+    ("Web3", "Solidity · Foundry", "#30d158", "#0bbfa4", "chain"),
 ]
 
 
@@ -387,8 +473,8 @@ def glyph(kind, x, y):
 
 
 def genres():
-    tw, th, gap = 194, 104, 18
-    h = 2 * th + gap
+    tw, th, gap = 194, 118, 18
+    h = th
     tiles = ""
     for n, (name, sub, c1, c2, kind) in enumerate(GENRES):
         r, c = divmod(n, 4)
@@ -414,7 +500,7 @@ def replay():
                   f'<g><animateTransform attributeName="transform" type="rotate" values="0;{360 if i % 2 == 0 else -360}" dur="{d}s" repeatCount="indefinite"/>'
                   f'<circle cx="0" cy="0" r="{r}" fill="none" stroke="url(#r{i})" stroke-width="14" stroke-linecap="round" '
                   f'stroke-dasharray="{circ*0.62:.1f} {circ:.1f}"/></g>')
-    stats = [("73", "contributions"), ("8", "projects"), ("11", "repositories"), ("Python", "top genre")]
+    stats = [("73", "contributions"), ("11", "repositories"), ("5", "featured projects"), ("Python", "top genre")]
     st = "".join(
         f'<g>{fade_in(0.4 + 0.1*i, rise=8, dur=0.8)}<text x="{36 + i*140}" y="186" font-size="30" font-weight="800" fill="#fff" letter-spacing="-0.8">{v}</text>'
         f'<text x="{36 + i*140}" y="208" font-size="12" fill="#fff" opacity="0.72">{lab}</text></g>'
@@ -497,7 +583,9 @@ def pills():
 
 if __name__ == "__main__":
     hero(); about(); mini_player(); genres(); replay(); pills()
-    heading("albums", "Albums", see_all=True); heading("genres", "Genres")
-    for i, a in enumerate(ALBUMS):
+    heading("featured", "Featured"); heading("albums", "Albums", see_all=True); heading("genres", "Genres")
+    for i, f in enumerate(FEATURED):
+        featured(i, *f)
+    for i, a in enumerate(ALBUMS[2:]):
         album(i, *a)
     print("ok")
