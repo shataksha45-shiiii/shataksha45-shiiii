@@ -573,11 +573,11 @@ def pills():
           f'<text x="37" y="29" font-size="12" font-weight="800" fill="{ACCENT}" text-anchor="middle">in</text>'
           f'<text x="56" y="29.5" font-size="15" font-weight="600" fill="#fff">Follow on LinkedIn</text>')
     save("btn-linkedin.svg", li, w + 24, h)
-    em = (f'<rect width="{w-40}" height="{h}" rx="24" class="card"/>'
-          f'<rect width="{w-40}" height="{h}" rx="24" fill="none" class="sepl" stroke-width="1"/>'
+    em = (f'<rect width="{w-40}" height="{h}" rx="24" fill="#1C1C1E"/>'
+          f'<rect width="{w-40}" height="{h}" rx="24" fill="none" stroke="#3A3A3C" stroke-width="1"/>'
           f'<rect x="30" y="16" width="20" height="15" rx="2.5" fill="none" stroke="{ACCENT}" stroke-width="1.8"/>'
           f'<path d="M31 17.5 l9 7 l9 -7" fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-linejoin="round"/>'
-          f'<text x="60" y="29.5" font-size="15" font-weight="600" class="t">Say hello</text>')
+          f'<text x="60" y="29.5" font-size="15" font-weight="600" fill="#F5F5F7">Say hello</text>')
     save("btn-email.svg", em, w - 40, h)
 
 

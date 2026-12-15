@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="48" viewBox="0 0 150 48" font-family="-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif">
-<style>.t{fill:#F5F5F7}.s{fill:#98989D}.card{fill:#1C1C1E}.sep{fill:#3A3A3C}.sepl{stroke:#3A3A3C}</style>
-<rect width="150" height="48" rx="24" class="card"/><rect width="150" height="48" rx="24" fill="none" class="sepl" stroke-width="1"/><rect x="30" y="16" width="20" height="15" rx="2.5" fill="none" stroke="#FA2D48" stroke-width="1.8"/><path d="M31 17.5 l9 7 l9 -7" fill="none" stroke="#FA2D48" stroke-width="1.8" stroke-linejoin="round"/><text x="60" y="29.5" font-size="15" font-weight="600" class="t">Say hello</text>
-</svg>
