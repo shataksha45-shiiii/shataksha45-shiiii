@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="48" viewBox="0 0 214 48" font-family="-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif">
+<style>
+.t{fill:#F5F5F7}.s{fill:#98989D}.card{fill:#1C1C1E}.sep{fill:#3A3A3C}.sepl{stroke:#3A3A3C}
+@media (prefers-color-scheme: light){.t{fill:#1D1D1F}.s{fill:#6E6E73}.card{fill:#F2F2F7}.sep{fill:#D2D2D7}.sepl{stroke:#D2D2D7}}
+</style>
+<rect width="214" height="48" rx="24" fill="#FA2D48"/><rect x="28" y="15" width="18" height="18" rx="4" fill="#fff"/><text x="37" y="29" font-size="12" font-weight="800" fill="#FA2D48" text-anchor="middle">in</text><text x="56" y="29.5" font-size="15" font-weight="600" fill="#fff">Follow on LinkedIn</text>
+</svg>
